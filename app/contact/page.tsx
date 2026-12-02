@@ -1,77 +1,76 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MapPin, Clock, Mail } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 export const metadata: Metadata = {
-  title: "Contact & book a test drive",
+  title: "Contact & home charger enquiries",
   description:
-    "Enquire about EVs, charging or a test drive with ChargeHub in Kochi, Kerala. Prepare your email enquiry and plan a visit.",
+    "Ask ChargeHub about a home charger installation or charging location information in Kerala.",
+  alternates: { canonical: "/contact/" },
   openGraph: {
-    title: "Contact & book a test drive | ChargeHub",
+    title: "Charging enquiries | ChargeHub",
     description:
-      "Enquire about EVs, charging or a test drive with ChargeHub in Kochi, Kerala. Prepare your email enquiry and plan a visit.",
+      "Plan a home charger installation or ask about charging locations.",
     url: "/contact/",
     images: ["/og.png"],
   },
-  alternates: { canonical: "/contact/" },
 };
 export default function Contact() {
   return (
     <>
-      <section className="page-heading container">
-        <span className="eyebrow">Every good journey starts with hello</span>
-        <h1>Let’s get you moving.</h1>
-        <p>
-          A question, a test drive, or just a little EV curiosity.
+      <section className="container page-heading">
+        <span className="eyebrow">Let’s plan your next connection</span>
+        <h1>
+          A charging question?
           <br />
-          We’re here to help you take the next step.
+          Start here.
+        </h1>
+        <p>
+          Tell us about your home charging needs or the location you’re
+          interested in.
         </p>
       </section>
       <section className="container contact-layout">
         <ContactForm />
         <aside className="contact-aside">
           <div>
-            <MapPin />
-            <h2>Visit ChargeHub</h2>
-            <p>Kochi, Kerala, India</p>
+            <HouseLocation />
+            <h2>Charging locations</h2>
             <p>
-              Exact showroom address to be confirmed. Please enquire before
-              planning your visit.
+              Browse published connector details for selected GO EC sites across
+              Kerala.
             </p>
-            <a
-              href="https://www.google.com/maps/search/Kochi+Kerala"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link"
-            >
-              Explore Kochi on Maps
-            </a>
+            <Link href="/locations/" className="text-link">
+              View the station directory
+            </Link>
           </div>
           <div>
             <Clock />
-            <h2>Showroom hours</h2>
-            <dl>
-              <div>
-                <dt>Monday–Saturday</dt>
-                <dd>9:30 am–6:30 pm</dd>
-              </div>
-              <div>
-                <dt>Sunday</dt>
-                <dd>By appointment</dd>
-              </div>
-            </dl>
+            <h2>Access & appointments</h2>
             <p>
-              Indicative hours, Indian Standard Time. Confirm your appointment
-              before travelling.
+              Station hours, access and tariffs vary by location. Confirm these
+              directly with GO EC before travelling.
+            </p>
+            <p>
+              Home installation assessments are arranged by appointment. Share
+              your location so ChargeHub can confirm coverage and a suitable
+              time.
             </p>
           </div>
           <div>
             <Mail />
-            <h2>Write to us</h2>
+            <h2>Write to ChargeHub</h2>
             <p>hello@ev.zedqhub.com</p>
-            <p>Example contact address awaiting verification.</p>
+            <p>
+              Example contact address awaiting verification. This is not GO EC’s
+              support mailbox.
+            </p>
           </div>
         </aside>
       </section>
     </>
   );
+}
+function HouseLocation() {
+  return <MapPin />;
 }

@@ -6,23 +6,23 @@ const manrope = Manrope({ subsets: ["latin"], display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://ev.zedqhub.com"),
   title: {
-    default: "ChargeHub | A greener drive starts here",
+    default: "ChargeHub | Charging on the road and at home",
     template: "%s | ChargeHub Kerala",
   },
   description:
-    "Explore electric vehicles, home charging and EV ownership support with ChargeHub in Kerala. Find your fit and book a test drive.",
+    "Explore EV charging locations in Kerala and home charger installation with ChargeHub.",
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "ChargeHub",
-    title: "ChargeHub | A greener drive starts here",
-    description: "Your electric journey in Kerala starts here.",
+    title: "ChargeHub | Charging on the road and at home",
+    description: "Find charging locations and plan your home charging setup.",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "ChargeHub — a greener drive starts here",
+        alt: "ChargeHub — charging on the road and at home",
       },
     ],
   },

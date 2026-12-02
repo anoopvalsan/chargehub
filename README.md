@@ -1,6 +1,6 @@
 # ChargeHub
 
-Five-page EV dealership marketing website for Kerala, built with Next.js 14 App Router, TypeScript, Tailwind CSS, Framer Motion and lucide-react. Manrope is self-hosted at build time through next/font.
+Five-page EV charging marketing website for Kerala, built with Next.js 14 App Router, TypeScript, Tailwind CSS, Framer Motion and lucide-react. Manrope is self-hosted at build time through next/font.
 
 ## Develop
 
@@ -10,13 +10,17 @@ Use Node.js 22 or later. Run `npm ci`, then `npm run dev`. Run `npm run typechec
 
 GitHub Pages was selected because every page is static and the enquiry form uses a validated mailto handoff. No application server, paid hosting or backend credentials are needed. `.github/workflows/deploy.yml` builds and deploys pushes to main. Pages source must be GitHub Actions. The custom domain is ev.zedqhub.com, with a DNS-only CNAME to anoopvalsan.github.io. Enable Enforce HTTPS once GitHub provisions its certificate.
 
-## Content requiring business verification
+## Charging content and sources
 
-Model names, price ranges, specifications, team profiles, owner stories, showroom hours, and contact mailbox are illustrative and labelled accordingly. Replace them with approved business data before using the website to collect sales enquiries. The map shows central Kochi, not a verified showroom. The example mailto address is hello@ev.zedqhub.com; configure and verify a real mailbox, then replace it in `components/contact-form.tsx` and `app/contact/page.tsx`. No enquiry is automatically sent or stored.
+ChargeHub is positioned around public charging locations and home charger installations. The five primary pages are Home, Locations, Home charging, About and Contact. The old /models/ URL remains a noindex compatibility page linking to /locations/.
+
+Six GO EC locations are transcribed in `lib/stations.ts` from https://www.goecworld.com/chargers/keralam (checked 2 December 2026). Counts represent published connectors, not necessarily separate cabinets. Rated output may be shared. The directory supports search, district and connector filters. It does not provide live availability, tariffs or station hours. GO EC is explicitly named as the source/network; no ChargeHub ownership or affiliation is assumed.
+
+Home installation is based on the client's explicit business brief. GO EC's homepage states it does not offer private-home installations, so no GO EC residential products or services are claimed. Confirm ChargeHub's coverage, hardware, warranty, business contact details and affiliation before replacing the notices. The example mailbox is hello@ev.zedqhub.com; configure and verify a real mailbox before accepting enquiries. No enquiry is automatically sent or stored.
 
 ## Design and accessibility
 
-Palette tokens live in `app/globals.css`; dark counterparts are provided without enabling an automatic dark theme. Reduced motion disables decorative motion. Navigation, comparison controls, validation errors and the email draft state use semantic elements and accessible labels. The form never claims an enquiry has been sent.
+Palette tokens live in `app/globals.css`; dark counterparts are provided without enabling an automatic dark theme. Reduced motion disables decorative motion. Navigation, directory filters, validation errors and the email draft state use semantic elements and accessible labels. The form never claims an enquiry has been sent.
 
 ## Security scope
 

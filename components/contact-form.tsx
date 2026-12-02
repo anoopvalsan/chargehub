@@ -7,14 +7,21 @@ export function ContactForm() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const model = params.get("model");
+    const station = params.get("station");
     const service = params.get("service");
     const message = document.getElementById(
       "message",
     ) as HTMLTextAreaElement | null;
-    if (message && (model || service))
-      message.value = model
-        ? `I would like to learn more about ${model} and arrange a test drive.`
+    const interest = document.getElementById(
+      "interest",
+    ) as HTMLSelectElement | null;
+    if (interest)
+      interest.value = station
+        ? "Charging station information"
+        : "Home charger installation";
+    if (message && (station || service))
+      message.value = station
+        ? `I would like to enquire about charging at ${station}. Please share the next steps.`
         : `I would like to enquire about ${service}. Please share the next steps.`;
   }, []);
   function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -86,11 +93,9 @@ export function ContactForm() {
         <div className="field">
           <label htmlFor="interest">I’m interested in</label>
           <select name="interest" id="interest">
-            <option>Test drive</option>
-            <option>Model advice</option>
-            <option>Home charging</option>
-            <option>Financing</option>
-            <option>Service & battery health</option>
+            <option>Home charger installation</option>
+            <option>Charging station information</option>
+            <option>Charging support</option>
             <option>Something else</option>
           </select>
         </div>
@@ -132,8 +137,8 @@ export function ContactForm() {
       </button>
       <p className="form-note">
         This form prepares an email on your device. Nothing is sent or stored on
-        this website. The example mailbox must be confirmed by the dealership
-        before use.
+        this website. The example mailbox must be confirmed by ChargeHub before
+        use.
       </p>
       {ready && (
         <div className="form-success" role="status">

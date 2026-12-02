@@ -6,8 +6,8 @@ import { motion, useInView, useReducedMotion, animate } from "framer-motion";
 import { Zap, Menu, X, MapPin, PlugZap } from "lucide-react";
 export const links = [
   ["Home", "/"],
-  ["Models", "/models/"],
-  ["Services", "/services/"],
+  ["Locations", "/locations/"],
+  ["Home charging", "/services/"],
   ["About", "/about/"],
   ["Contact", "/contact/"],
 ];
@@ -39,7 +39,7 @@ export function Header() {
           ))}
         </nav>
         <Link className="button small nav-cta" href="/contact/">
-          Book a test drive
+          Request installation
         </Link>
         <button
           className="menu"
@@ -68,7 +68,7 @@ export function Footer() {
             <p>
               A better drive. A greener Kerala.
               <br />
-              Your electric journey starts here.
+              Charging on the road and at home.
             </p>
           </div>
           <div>
@@ -80,18 +80,18 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <h3>Come say hello</h3>
+            <h3>Charging in Kerala</h3>
             <p>
-              <MapPin size={16} /> Kochi, Kerala, India
+              <MapPin size={16} /> Kerala, India
             </p>
-            <Link href="/contact/">Plan your showroom visit</Link>
-            <p>Mon–Sat, 9:30 am–6:30 pm</p>
+            <Link href="/locations/">Explore charging locations</Link>
+            <p>Check station access with the operator.</p>
           </div>
           <div>
-            <h3>Let’s go electric</h3>
-            <p>Find the right EV for your everyday.</p>
+            <h3>Bring charging home</h3>
+            <p>Plan a charger for your parking space.</p>
             <Link href="/contact/" className="button">
-              Talk to an EV advisor
+              Ask about installation
             </Link>
           </div>
         </div>
@@ -131,8 +131,8 @@ export function Transition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       key={path}
-      initial={reduced ? false : { opacity: 0.5 }}
-      animate={{ opacity: 1 }}
+      initial={reduced ? false : { y: 4 }}
+      animate={{ y: 0 }}
       transition={{ duration: 0.25 }}
     >
       {children}
@@ -180,17 +180,18 @@ export function CTA() {
   return (
     <section className="container cta">
       <div>
-        <span className="eyebrow">Your next chapter is electric</span>
+        <span className="eyebrow">Charging that fits your everyday</span>
         <h2>
-          Good for your drive.
+          On your route.
           <br />
-          Better for tomorrow.
+          At your front door.
         </h2>
         <p>
-          Let’s find an EV that fits your life, your roads, and your budget.
+          Explore charging locations or talk to ChargeHub about installing a
+          charger at home.
         </p>
         <Link href="/contact/" className="button">
-          Book your test drive
+          Request a home charger
         </Link>
       </div>
       <PlugZap className="cta-plug" strokeWidth={0.8} aria-hidden="true" />

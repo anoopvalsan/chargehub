@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Leaf,
-  ShieldCheck,
+  HousePlug,
   PlugZap,
-  Headphones,
-  BadgeIndianRupee,
-  Quote,
-  Check,
-  MoveUpRight,
+  MapPin,
+  ShieldCheck,
+  Cable,
+  BatteryCharging,
 } from "lucide-react";
-import { Reveal, Counter, CTA } from "@/components/ui";
-import { ModelGrid } from "@/components/models";
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+import { Reveal, CTA } from "@/components/ui";
+import { StationGrid, SourceNote } from "@/components/stations";
+export const metadata: Metadata = {
+  title: "EV charging locations & home installation",
+  description:
+    "Plan your charging stops in Kerala and enquire about a home charger installation with ChargeHub.",
+  alternates: { canonical: "/" },
+};
 export default function Home() {
   return (
     <>
@@ -27,136 +30,129 @@ export default function Home() {
         />
         <div className="hero-shade" />
         <div className="container hero-content">
-          <span className="hero-label">
-            <span /> Kerala’s road to electric
-          </span>
+          <span className="hero-label">Charging for the way Kerala moves</span>
           <h1>
-            A greener drive.
-            <br />A brighter <span>tomorrow.</span>
+            Power your journey.
+            <br />
+            At home. <span>On the road.</span>
           </h1>
           <p>
-            Meet your next electric vehicle. And a local team
-            <br className="desktop" /> that makes every step feel effortless.
+            Find a charging stop along your route.
+            <br className="desktop" /> Bring convenient everyday charging to
+            your home.
           </p>
           <div className="hero-actions">
-            <Link href="/models/" className="button">
-              Find your electric
+            <Link className="button" href="/locations/">
+              Find charging locations
             </Link>
-            <Link href="/contact/" className="button glass">
-              Book a test drive
+            <Link className="button glass" href="/services/">
+              Explore home charging
             </Link>
           </div>
           <div className="hero-assurance">
             <span>
-              <ShieldCheck size={18} /> Expert EV guidance
+              <PlugZap size={18} /> AC and DC charging
             </span>
             <span>
-              <PlugZap size={18} /> Charging made simple
+              <HousePlug size={18} /> Home charger installation
             </span>
           </div>
         </div>
         <div className="hero-caption">
-          <span>Less emission. More possibility.</span>
-          <span>
-            Built for the way Kerala moves <MoveUpRight size={18} />
-          </span>
+          <span>Your next stop, connected.</span>
+          <span>Made for everyday electric journeys</span>
         </div>
       </section>
       <div className="benefit-strip">
         <div className="container">
           <span>
-            <Leaf /> Zero tailpipe emissions
+            <MapPin /> Location-led charger listings
           </span>
           <span>
-            <BadgeIndianRupee /> Lower everyday running costs
+            <PlugZap /> Connector and power details
           </span>
           <span>
-            <PlugZap /> Wake up to a full charge
+            <HousePlug /> Charging at home
           </span>
           <span>
-            <Headphones /> Local support, always
+            <ShieldCheck /> Site assessment first
           </span>
         </div>
       </div>
-      <Reveal className="section container">
+      <section className="section container">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">Find your kind of electric</span>
+            <span className="eyebrow">Charging across Kerala</span>
             <h2>
-              For the daily commute.
+              Know where to stop.
               <br />
-              And the road less travelled.
+              Know how to connect.
             </h2>
           </div>
           <div>
             <p>
-              From city runabouts to family adventures,
+              Selected locations from GO EC’s published directory.
               <br />
-              there’s an electric for every journey.
+              Connector counts and ratings, clearly explained.
             </p>
-            <Link className="text-link" href="/models/">
-              View all models
+            <Link className="text-link" href="/locations/">
+              Browse charging locations
             </Link>
           </div>
         </div>
-        <ModelGrid />
-        <p className="disclaimer">
-          Illustrative model concepts and specifications, not current inventory.
-          Prices and range are examples; ask us about available vehicles.
-        </p>
-      </Reveal>
+        <StationGrid featured />
+        <SourceNote />
+      </section>
       <section className="why-section">
         <div className="container why-grid">
           <Reveal>
             <div className="landscape">
               <img
                 src="/kerala.webp"
+                width="800"
+                height="450"
                 alt="Palm-lined Kerala backwaters with a traditional houseboat"
-                width="1000"
-                height="1100"
                 loading="lazy"
               />
               <div className="landscape-note">
-                <Leaf size={24} />
+                <HousePlug size={28} />
                 <span>
-                  A small switch.
+                  Park. Plug in.
                   <br />
-                  <strong>A lasting difference.</strong>
+                  <strong>Make charging part of home.</strong>
                 </span>
               </div>
             </div>
           </Reveal>
           <Reveal>
-            <span className="eyebrow">More than a dealership</span>
+            <span className="eyebrow">Home charger installation</span>
             <h2>
-              Your electric journey.
-              <br />
-              Our full commitment.
+              Your own charging point.
+              <br />A simpler daily routine.
             </h2>
             <p>
-              Choosing an EV should feel exciting. We bring clear advice,
-              practical charging support, and a little local understanding to
-              every conversation.
+              ChargeHub helps plan a home charging setup around your parking
+              space, vehicle and available electrical supply.
             </p>
             <div className="reasons">
               {[
                 [
+                  HousePlug,
+                  "A setup that fits your home",
+                  "Start with parking access, cable routing and an electrical load assessment.",
+                ],
+                [
+                  Cable,
+                  "The right charger for your EV",
+                  "Match the connector and power rating to your vehicle and supply.",
+                ],
+                [
                   ShieldCheck,
-                  "Honest advice. The right fit.",
-                  "Understand range, running costs and charging before you decide.",
-                ],
-                [
-                  PlugZap,
-                  "From showroom to your driveway",
-                  "Get guidance on home charging, installation and everyday ownership.",
-                ],
-                [
-                  Headphones,
-                  "People you can come back to",
-                  "A Kerala-based team to help long after your first drive.",
+                  "Installation with a clear handover",
+                  "Agree the scope, installation requirements and commissioning checks before work begins.",
                 ],
               ].map(([Icon, title, copy]) => {
-                const I = Icon as typeof Check;
+                const I = Icon as typeof HousePlug;
                 return (
                   <div key={String(title)}>
                     <span className="reason-icon">
@@ -170,78 +166,49 @@ export default function Home() {
                 );
               })}
             </div>
-            <Link href="/about/" className="text-link">
-              Get to know ChargeHub
+            <Link href="/services/" className="text-link">
+              See the installation process
             </Link>
           </Reveal>
         </div>
       </section>
-      <Reveal className="container stats">
-        <div>
-          <span className="eyebrow">The potential of electric</span>
-          <h2>
-            Small changes.
-            <br />
-            Meaningful miles.
-          </h2>
-        </div>
-        <Counter value={0} suffix="" label="Tailpipe emissions while driving" />
-        <Counter value={5} suffix="" label="Ownership services in one place" />
-        <Counter
-          value={100}
-          suffix="%"
-          label="Focused on your electric journey"
-        />
-      </Reveal>
-      <Reveal className="section testimonials">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">Life on the electric side</span>
-              <h2>A different way to drive.</h2>
-            </div>
-            <p>
-              Illustrative owner stories.
+      <Reveal className="section container">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">Before you plug in</span>
+            <h2>
+              Choose by connection.
               <br />
-              Real customer reviews coming soon.
+              Plan around your day.
+            </h2>
+          </div>
+        </div>
+        <div className="values charging-guide">
+          <article>
+            <PlugZap size={28} />
+            <h3>A quicker stop with DC</h3>
+            <p>
+              Use a compatible DC connection when you need to top up during a
+              journey. Check the station rating and your vehicle’s charging
+              limit.
             </p>
-          </div>
-          <div className="testimonial-grid">
-            {[
-              [
-                "“My morning routine? Unplug, and go. Charging at home makes the daily commute so simple.”",
-                "Anjali M.",
-                "City commuter, Kochi",
-                "AM",
-              ],
-              [
-                "“We wanted space for the family and clarity on range. A proper test drive made all the difference.”",
-                "Rahul & Neha",
-                "Weekend explorers, Thrissur",
-                "RN",
-              ],
-              [
-                "“No complicated jargon. Just clear answers about batteries, charging and what ownership could cost.”",
-                "Vivek K.",
-                "First-time EV buyer, Aluva",
-                "VK",
-              ],
-            ].map(([quote, name, role, initial]) => (
-              <article key={name}>
-                <Quote size={25} />
-                <blockquote>{quote}</blockquote>
-                <div className="person">
-                  <span>{initial}</span>
-                  <div>
-                    <h3>{name}</h3>
-                    <p>{role}</p>
-                  </div>
-                  <Check size={17} />
-                </div>
-                <small>Sample testimonial</small>
-              </article>
-            ))}
-          </div>
+          </article>
+          <article>
+            <BatteryCharging size={28} />
+            <h3>More time, more flexibility</h3>
+            <p>
+              AC charging can suit longer parking stays. The onboard charger
+              determines how much AC power your EV can accept.
+            </p>
+          </article>
+          <article>
+            <HousePlug size={28} />
+            <h3>A routine at home</h3>
+            <p>
+              A dedicated charging point can make daily top-ups convenient.
+              Installation suitability depends on your home’s electrical setup.
+            </p>
+          </article>
         </div>
       </Reveal>
       <CTA />

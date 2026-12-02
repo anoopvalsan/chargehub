@@ -1,159 +1,132 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Leaf, HeartHandshake, ShieldCheck, MapPin } from "lucide-react";
+import { MapPin, HousePlug, Cable } from "lucide-react";
 import { Reveal, CTA } from "@/components/ui";
 export const metadata: Metadata = {
-  title: "About our Kerala EV journey",
+  title: "About ChargeHub charging solutions",
   description:
-    "Meet the ChargeHub approach: clear EV advice, local understanding and support for a greener drive in Kerala.",
+    "ChargeHub focuses on charging locations and home charger installations in Kerala.",
+  alternates: { canonical: "/about/" },
   openGraph: {
-    title: "About our Kerala EV journey | ChargeHub",
-    description:
-      "Meet the ChargeHub approach: clear EV advice, local understanding and support for a greener drive in Kerala.",
+    title: "About ChargeHub | EV charging solutions",
+    description: "Connecting everyday journeys with convenient charging.",
     url: "/about/",
     images: ["/og.png"],
   },
-  alternates: { canonical: "/about/" },
 };
 export default function About() {
   return (
     <>
-      <section className="page-heading container">
-        <span className="eyebrow">Rooted in Kerala. Looking ahead.</span>
+      <section className="container page-heading">
+        <span className="eyebrow">
+          Rooted in Kerala. Connected to your day.
+        </span>
         <h1>
-          Better journeys
+          A better charging routine.
           <br />
-          begin with good people.
+          Wherever life takes you.
         </h1>
         <p>
-          We believe going electric should feel natural.
-          <br />
-          Like taking the scenic route home.
+          ChargeHub focuses on two everyday needs: finding charging stations and
+          installing a charging point at home.
         </p>
       </section>
       <Reveal className="container story">
         <img
           src="/kerala.webp"
-          width="1000"
-          height="1100"
-          alt="Green Kerala landscape, the inspiration for ChargeHub"
+          width="800"
+          height="450"
+          alt="A traditional houseboat on Kerala’s palm-lined backwaters"
         />
         <div>
-          <span className="eyebrow">The ChargeHub idea</span>
+          <span className="eyebrow">The ChargeHub approach</span>
           <h2>
-            A cleaner future.
+            Make the next charge
             <br />
-            Closer to home.
+            easier to plan.
           </h2>
           <p>
-            Kerala moves in its own way. Busy town roads, quiet coastal
-            stretches, steep climbs, and plenty of family visits. An EV needs to
-            fit that everyday reality.
+            Busy commutes, weekend drives and time at home all call for
+            different charging routines. Clear information helps you decide
+            where and how to plug in.
           </p>
           <p>
-            ChargeHub is built around a simple idea: give people the time,
-            knowledge and local support to make a confident switch. From the
-            first question to the first charge at home, we want the journey to
-            feel clear.
+            Our website brings charger types and published power ratings into
+            view, alongside a straightforward route to discussing a home
+            installation.
           </p>
           <p>
-            Our promise is straightforward. Listen first. Explain honestly. Help
-            you find what fits.
+            For home charging, we start with your parking space, vehicle
+            compatibility and electrical supply. For charging on the road, we
+            help you understand the information to check before travelling.
           </p>
         </div>
       </Reveal>
-      <Reveal className="container section values">
-        {[
-          [
-            Leaf,
-            "Thoughtful progress",
-            "Cleaner mobility starts with practical choices that work for your life.",
-          ],
-          [
-            ShieldCheck,
-            "Clarity over jargon",
-            "Understand the tradeoffs before you choose your next vehicle.",
-          ],
-          [
-            HeartHandshake,
-            "Local, personal support",
-            "A conversation with people who understand your roads and routines.",
-          ],
-        ].map(([Icon, title, copy]) => {
-          const I = Icon as typeof Leaf;
-          return (
-            <article key={String(title)}>
-              <I size={30} />
-              <h3>{String(title)}</h3>
-              <p>{String(copy)}</p>
-            </article>
-          );
-        })}
-      </Reveal>
-      <section className="section team-section">
-        <div className="container">
-          <span className="eyebrow">Meet your EV support crew</span>
-          <h2>People first. Electric always.</h2>
-          <p className="muted">
-            Illustrative team profiles; actual team details will be announced.
-          </p>
-          <div className="team-grid">
-            {[
-              [
-                "AK",
-                "Arun Krishnan",
-                "EV experience advisor",
-                "Helps match your everyday journeys to the right vehicle.",
-              ],
-              [
-                "NM",
-                "Nisha Menon",
-                "Charging specialist",
-                "Makes home charging easier to understand and plan.",
-              ],
-              [
-                "RP",
-                "Rahul Pillai",
-                "Ownership support",
-                "Your point of contact for service and ownership questions.",
-              ],
-            ].map(([initial, name, role, copy]) => (
-              <article key={name}>
-                <div className="team-avatar" aria-hidden="true">
-                  {initial}
-                </div>
-                <h3>{name}</h3>
-                <span>{role}</span>
-                <p>{copy}</p>
-                <small>Sample profile</small>
+      <section className="container section">
+        <h2 className="sr-only">Our focus</h2>
+        <div className="values">
+          {[
+            [
+              MapPin,
+              "Useful location details",
+              "See connector counts and power ratings for selected GO EC locations, with links to the published source.",
+            ],
+            [
+              Cable,
+              "Clear charging information",
+              "Understand the difference between connector compatibility, rated power and the speed your EV can accept.",
+            ],
+            [
+              HousePlug,
+              "Practical home installation",
+              "Begin with a site assessment and agree the equipment and scope before installation.",
+            ],
+          ].map(([Icon, title, copy]) => {
+            const I = Icon as typeof MapPin;
+            return (
+              <article key={String(title)}>
+                <I size={30} />
+                <h3>{String(title)}</h3>
+                <p>{String(copy)}</p>
               </article>
-            ))}
-          </div>
+            );
+          })}
         </div>
+      </section>
+      <section className="container advice">
+        <h2>About the station information</h2>
+        <p>
+          GO EC is the source and listed network for the charging stations
+          featured here. Their locations are not presented as ChargeHub-owned
+          assets. ChargeHub’s relationship with GO EC has not been confirmed.
+          Live status, prices and access conditions should be checked with GO
+          EC.
+        </p>
+        <a
+          className="text-link"
+          href="https://www.goecworld.com/chargers/keralam"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit the GO EC station directory
+        </a>
       </section>
       <section className="container section location">
         <div>
-          <span className="eyebrow">Find us in Kerala</span>
-          <h2>
-            Let’s talk electric.
-            <br />
-            In person.
-          </h2>
+          <span className="eyebrow">Based around your journey</span>
+          <h2>Charging in Kerala.</h2>
           <p>
-            <MapPin size={20} /> Kochi, Kerala, India
+            Explore the directory for individual locations. For a home
+            installation, share your district and parking arrangement so we can
+            confirm service coverage.
           </p>
-          <p>
-            Showroom address and opening details are being finalised. Please
-            enquire before travelling. The map shows central Kochi, not a
-            confirmed showroom.
-          </p>
-          <Link href="/contact/" className="button">
-            Plan a visit
+          <Link className="button" href="/locations/">
+            Find charging locations
           </Link>
         </div>
         <iframe
-          title="Map of central Kochi, Kerala — indicative area"
-          src="https://maps.google.com/maps?q=Kochi%2C%20Kerala&t=&z=12&ie=UTF8&iwloc=&output=embed"
+          title="Map of Kerala, India — regional overview"
+          src="https://maps.google.com/maps?q=Kerala%2C%20India&t=&z=7&ie=UTF8&iwloc=&output=embed"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
